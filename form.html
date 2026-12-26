@@ -1,90 +1,426 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NURO光oneお申込みフォーム</title>
-<!-- Google tag (gtag.js) -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NURO光お申込みフォーム</title>
+
+<!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-C0W71C7RB2"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-C0W71C7RB2');
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-C0W71C7RB2');
 </script>
+
 <style>
-:root{--black:#171717;--green:#28a957;--gray:#f2f2f0;--line:#ddd}*{box-sizing:border-box}body{margin:0;background:var(--gray);color:#202020;font-family:Arial,"Yu Gothic",sans-serif}.header{padding:20px max(18px,calc((100% - 620px)/2));background:#111;border-bottom:4px solid var(--green);color:#fff}.header small{display:block;margin-bottom:4px;color:#aaa;font-weight:bold;letter-spacing:.12em}.header h1{margin:0;font-size:25px}.wrap{width:min(620px,calc(100% - 28px));margin:22px auto 55px}.intro{font-size:13px;color:#555;line-height:1.7}.card{margin-bottom:15px;padding:6px 20px;background:#fff;border:1px solid #e5e5e5;border-radius:14px;box-shadow:0 5px 20px #00000008}.item{padding:18px 0;border-bottom:1px solid #eee}.item:last-child{border-bottom:0}.title{display:flex;align-items:center;gap:9px;margin-bottom:9px;font-size:14px;font-weight:bold}.num{display:grid;place-items:center;width:28px;height:23px;border-radius:5px;background:#222;color:#fff;font-size:10px}.control{width:100%;min-height:46px;padding:11px 13px;border:1px solid #ccc;border-radius:8px;background:#fff;font:inherit;outline:none}.control:focus{border-color:#222;box-shadow:0 0 0 3px #00000012}select.control{cursor:pointer}.hint{margin:7px 2px 0;color:#777;font-size:11px}.hidden{display:none}.checks{padding:18px 20px}.checks h2{margin:0 0 12px;font-size:17px}.check{display:flex;align-items:center;gap:9px;padding:10px 3px;font-size:14px;cursor:pointer}.check input{width:19px;height:19px;accent-color:#222}.checks .control{margin:4px 0 10px}.checks textarea{min-height:105px;resize:vertical}.note-label{display:block;margin:15px 0 7px;font-size:13px;font-weight:bold}.buttons{display:grid;grid-template-columns:1fr 135px;gap:10px}.button{min-height:50px;border:0;border-radius:10px;font-weight:bold;cursor:pointer}.generate{background:var(--green);color:#fff}.reset{background:#ddd;color:#333}.result{display:none;margin-top:17px;padding:20px;background:#fff;border:1px solid #ddd;border-top:4px solid var(--green);border-radius:13px}.result h2{margin:0 0 12px;font-size:18px}.result pre{margin:0;padding:15px;border:1px solid #e1e1df;border-radius:8px;background:#f7f7f5;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.75 Arial,"Yu Gothic",sans-serif}.copy{width:100%;margin-top:12px;background:#222;color:#fff}@media(max-width:500px){.header h1{font-size:21px}.card{padding-left:14px;padding-right:14px}.buttons{grid-template-columns:1fr 105px}}
+* { box-sizing:border-box; }
+body { font-family:sans-serif; background:#f5f5f5; margin:0; }
+.header { background:#000; color:#fff; padding:14px 20px; font-size:20px; font-weight:bold; width:100%; }
+.container { max-width:500px; margin:20px auto; padding:0 10px; }
+.item { background:#fff; padding:12px; margin-bottom:12px; border-radius:10px; }
+.label-title { background:#222; color:#fff; padding:6px 10px; border-radius:6px; margin-bottom:8px; font-size:14px; }
+input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select, textarea { width:100%; padding:9px; margin-top:5px; border:1px solid #bbb; border-radius:4px; font-size:16px; }
+input[type="checkbox"] { width:auto; margin-right:7px; }
+label { display:block; margin-bottom:7px; line-height:1.45; }
+.date-row { display:grid; grid-template-columns:1fr 90px; gap:8px; margin-bottom:7px; }
+.date-row select { margin-top:5px; }
+.auto-selected { background:#fff7f7; border-radius:5px; padding:3px; }
+.note { color:#666; font-size:12px; margin:5px 0 10px; }
+button { width:100%; padding:12px; margin-top:10px; border:none; border-radius:10px; background:#4CAF50; color:white; font-size:16px; cursor:pointer; }
+button:hover { background:#409544; }
+#result, #talkResult { white-space:pre-wrap; background:#fff; padding:10px; margin-top:10px; border-radius:10px; overflow-wrap:anywhere; line-height:1.65; }
+.result-title { margin:24px 0 6px; font-size:18px; text-align:center; }
+.hidden { display:none; }
 </style>
+<link rel="icon" type="image/png" sizes="512x512" href="https://nexus-c.co.jp/wp/wp-content/uploads/2026/07/intech-site-icon.png">
+<link rel="apple-touch-icon" href="https://nexus-c.co.jp/wp/wp-content/uploads/2026/07/intech-site-icon.png">
 </head>
 <body>
-<header class="header"><small>NURO 光 One ／ 戸建</small><h1>NURO光oneお申込みフォーム</h1></header>
-<main class="wrap">
-<p class="intro">必要な内容を選択・入力すると、送信用テンプレートをすぐに作成できます。</p>
-<section class="card">
-  <div class="item"><div class="title"><span class="num">01</span>プラン選択</div><select id="plan" class="control"><option>NURO光one2ギガ</option><option>NURO光one10ギガ</option></select></div>
-  <div class="item"><div class="title"><span class="num">02</span>獲得サービス</div><select id="service" class="control"><option>ネットのみ</option><option>ネット＋光電話</option><option>ネット＋光電話＋光TV</option></select></div>
-  <div id="phoneArea" class="item hidden"><div class="title"><span class="num">03</span>光電話</div><select id="phone" class="control"><option>新規発番</option><option>番ポ</option></select></div>
-  <div class="item"><div class="title"><span class="num">04</span>特典</div><select id="benefit" class="control"></select><p class="hint">選択したプランに対応する特典だけを表示します。</p></div>
-  <div class="item"><div class="title"><span class="num">05</span>無料設定サポート</div><select id="support" class="control"><option>あり</option><option selected>なし</option></select><p class="hint">特典で「設定サポ」を選ぶと、自動的に「あり」になります。</p></div>
-  <div class="item"><div class="title"><span class="num">06</span>支払い方法</div><select id="payment" class="control"><option>SB合算</option><option>au合算</option><option>口座</option><option>クレカ</option><option>ドコモ合算</option></select></div>
-  <div class="item"><div class="title"><span class="num">07</span>現在利用中の光サービス</div><select id="line" class="control"><option>ドコモ光</option><option>ソフトバンク光</option><option>au光</option><option>ソフトバンクエアー</option><option>ドコモ5G</option><option>フレッツ光</option><option>OCN光</option><option>ビッグローブ光</option><option>ソネット光</option><option>J-COM</option><option>t-com光</option><option>nifty光</option><option>U-NEXT光</option><option>未利用</option><option>その他回線</option></select><input id="otherLine" class="control" style="margin-top:10px" placeholder="その他回線がある場合は入力"></div>
-  <div class="item"><div class="title"><span class="num">08</span>所有 or 賃貸</div><select id="house" class="control"><option>所有</option><option>賃貸</option></select></div>
-</section>
-<section class="card checks">
-  <h2>＋ 特記事項</h2>
-  <label class="check"><input id="antenna" type="checkbox">アンテナ設置あり</label>
-  <label class="check"><input id="mailCheck" type="checkbox">メールアドレス</label>
-  <input id="mail" type="email" class="control hidden" placeholder="メールアドレスを入力">
-  <label class="check"><input id="video" type="checkbox">動画後確済み</label>
-  <label class="check"><input id="optionCheck" type="checkbox">オプション</label>
-  <div id="optionCountArea" class="hidden">
-    <select id="optionCount" class="control" aria-label="オプションの点数">
-      <option value="1">1点</option><option value="2">2点</option><option value="3">3点</option><option value="4">4点</option><option value="5">5点</option>
-      <option value="6">6点</option><option value="7">7点</option><option value="8">8点</option><option value="9">9点</option><option value="10">10点</option>
-    </select>
+
+<div class="header">NURO光お申込みフォーム</div>
+<div class="container">
+
+<div class="item">
+  <div class="label-title">担当者</div>
+  <select id="staff">
+    <option>波多江</option>
+    <option>竹井</option>
+    <option>清水</option>
+  </select>
+</div>
+
+<div class="item"><label class="label-title" for="familyName">みょうじ</label><input id="familyName" type="text" placeholder="ひらがなで入力してください" autocomplete="family-name"></div>
+<div class="item"><label class="label-title" for="givenName">なまえ</label><input id="givenName" type="text" placeholder="ひらがなで入力してください" autocomplete="given-name"></div>
+<div class="item"><div class="label-title">お電話番号</div><input id="phone" type="tel"></div>
+<div class="item"><div class="label-title">メールアドレス</div><input id="mail" type="email"></div>
+
+<div class="item">
+  <div class="label-title">商品名</div>
+  <select id="product">
+    <option value="NURO光（H）" data-price="5720">NURO光（H）</option>
+    <option value="NURO光（M）" data-price="4730">NURO光（M）</option>
+  </select>
+</div>
+
+<div class="item">
+  <div class="label-title">お申込内容</div>
+  <select id="plan">
+    <option>ネットのみ</option>
+    <option>ネット・新番</option>
+    <option>ネット・ポーター</option>
+  </select>
+</div>
+
+<div class="item">
+  <div class="label-title">現状回線</div>
+  <select id="line">
+    <option>ドコモ光</option><option>ソフトバンク光</option><option>AU光</option><option>エアー</option><option>5G</option><option>フレッツ</option><option>OCN光</option><option>ビッグローブ光</option><option>ソネット光</option><option>J-COM</option><option>t-com光</option><option>nifty光</option><option>U-next光</option><option>楽天ひかり</option><option>ahamo光</option><option>GMO光</option><option>未利用</option><option>その他</option>
+  </select>
+  <input id="otherLine" type="text" placeholder="その他の場合入力">
+</div>
+
+<div class="item"><div class="label-title">家の種類</div><select id="house"><option>持家</option><option>戸建賃貸</option><option>マンション</option></select></div>
+<div class="item"><div class="label-title">アンテナの有無</div><select id="antenna"><option>有</option><option>無</option><option>ケーブル</option></select></div>
+<div class="item hidden" id="antennaConstructionArea">
+  <div class="label-title">アンテナ工事</div>
+  <select id="antennaConstruction"><option value="なし" selected>なし</option><option value="あり">あり</option></select>
+  <div id="antennaDetailArea" class="hidden"><input id="antennaDetail" type="text" placeholder="デザインアンテナ：黒などを記入" aria-label="アンテナ工事の詳細"></div>
+</div>
+
+<div class="item">
+  <div class="label-title">キャンペーン</div>
+  <select id="campaign"></select>
+</div>
+
+<div class="item" id="options">
+  <div class="label-title">オプション（複数可）</div>
+  <label><input type="checkbox" value="440" data-option-name="ナンバーディスプレイ">ナンバーディスプレイ</label>
+  <label><input type="checkbox" value="1210" data-option-name="基本放送プラン" data-tv-group="tv-main">基本放送プラン</label>
+  <label><input type="checkbox" value="3300" data-option-name="専門チャンネルプラン" data-tv-group="tv-main">専門チャンネルプラン</label>
+  <label><input type="checkbox" value="4400" data-option-name="専門チャンネル・ビデオプラン" data-tv-group="tv-main">専門チャンネル・ビデオプラン</label>
+  <label id="mainTunerLabel"><input id="mainTuner" type="checkbox" value="550" data-option-name="チューナーレンタル" data-required-by="tv-main">チューナーレンタル</label>
+
+  <label><input type="checkbox" value="1210" data-option-name="ひかりTV二台目　基本プラン" data-tv-group="tv-second">ひかりTV二台目　基本プラン</label>
+  <label><input type="checkbox" value="3300" data-option-name="ひかりTV二台目　専門チャンネルプラン" data-tv-group="tv-second">ひかりTV二台目　専門チャンネルプラン</label>
+  <label><input type="checkbox" value="4400" data-option-name="ひかりTV二台目　専門チャンネル・ビデオプラン" data-tv-group="tv-second">ひかりTV二台目　専門チャンネル・ビデオプラン</label>
+  <label id="secondTunerLabel"><input id="secondTuner" type="checkbox" value="550" data-option-name="ひかりTV二台目　チューナー" data-required-by="tv-second">ひかりTV二台目　チューナー</label>
+
+  <p class="note">※ひかりTVのプランを選択すると、対応するチューナーが自動で選択されます。</p>
+  <label><input type="checkbox" value="550" data-option-name="NUROさくっとサポート">NUROさくっとサポート</label>
+  <label><input type="checkbox" value="550" data-option-name="NURO光safe">NURO光safe</label>
+  <label><input type="checkbox" value="550" data-option-name="ソネットくらしの相談">ソネットくらしの相談</label>
+  <label><input type="checkbox" value="550" data-option-name="キキホショ＋">キキホショ＋</label>
+  <label><input type="checkbox" value="660" data-option-name="とくとくネットスーパーpowered by デリキチ">とくとくネットスーパーpowered by デリキチ</label>
+  <label><input type="checkbox" value="2189" data-option-name="U-NEXT for NURO">U-NEXT for NURO</label>
+</div>
+
+<div class="item"><div class="label-title">オプション解約</div><select id="cancel"><option>無</option><option>有</option></select></div>
+
+<div class="item">
+  <div class="label-title">お支払い方法</div>
+  <select id="payment">
+    <option>クレジットカード</option>
+    <option>口座引き落とし</option>
+    <option>NTT合算</option>
+    <option>ソフトバンク</option>
+    <option>auかんたん決済</option>
+    <option selected>後日</option>
+  </select>
+</div>
+
+<div class="item">
+  <div class="label-title">その他（複数選択可）</div>
+  <label><input type="checkbox" name="otherCheck" value="70歳以上">70歳以上</label>
+</div>
+
+<div class="item">
+  <div class="label-title" id="constructionDateTitle">工事日</div>
+  <div id="internetDateArea">
+    <div class="date-row"><input id="date1" type="date" aria-label="第一希望日"><select id="time1" aria-label="第一希望時間"><option>AM</option><option>PM</option></select></div>
+    <div class="date-row"><input id="date2" type="date" aria-label="第二希望日"><select id="time2" aria-label="第二希望時間"><option>AM</option><option>PM</option></select></div>
   </div>
-  <label class="note-label" for="note">その他、バックオフィスへの依頼</label>
-  <textarea id="note" class="control" placeholder="依頼事項があれば入力してください"></textarea>
-</section>
-<div class="buttons"><button class="button generate" onclick="generateText()">生成する</button><button class="button reset" onclick="resetForm()">リセット</button></div>
-<section id="resultBox" class="result"><h2>生成結果</h2><pre id="result"></pre><button id="copyButton" class="button copy" onclick="copyText()">コピー</button></section>
-</main>
+  <div id="antennaContactDateArea" class="hidden"><input id="antennaDate" type="text" aria-label="アンテナ業者からの連絡日"></div>
+</div>
+
+<div class="item"><div class="label-title">確電のご希望日時</div><input id="confirmDate" type="text"></div>
+<div class="item"><div class="label-title">特記事項</div><textarea id="note"></textarea></div>
+
+<button type="button" id="generateButton">生成</button>
+<h2 class="result-title">お申込内容</h2>
+<button type="button" id="copyButton">コピー</button>
+<div id="result"></div>
+
+<h2 class="result-title">トークスクリプト</h2>
+<div id="talkResult"></div>
+</div>
+
 <script>
-const benefits=[
- {text:'3年3,850円+1万CB（2ギガ）（本特典で初月無料及び設定サポは適用不可）',plan:'2'},
- {text:'3年4,400円+1万CB（10ギガ）（本特典で初月無料及び設定サポは適用不可）',plan:'10'},
- ...[0,1,2,3,4,5,6].flatMap(n=>[{text:`${n}万円キャッシュバック　初月無料`,plan:'all'},{text:`${n}万円キャッシュバック　設定サポ`,plan:'all'}]),
- {text:'違約金7万円補填＋5,000円CB＋初月無料（本特典で設定サポは適用不可）',plan:'all'}
-];
-const $=id=>document.getElementById(id);
-function setBenefits(){
- const key=$('plan').value.includes('10')?'10':'2',old=$('benefit').value;
- $('benefit').innerHTML='';
- benefits.filter(x=>x.plan==='all'||x.plan===key).forEach(x=>{const o=document.createElement('option');o.textContent=x.text;$('benefit').appendChild(o)});
- if([...$('benefit').options].some(o=>o.value===old))$('benefit').value=old;
- setSupport();
+const campaign = document.getElementById('campaign');
+const antenna = document.getElementById('antenna');
+const house = document.getElementById('house');
+const product = document.getElementById('product');
+
+function updateCampaignOptions(selectDefault = false){
+  const previous = campaign.value;
+  const choices = ['違約金（最大７万）', '6万円', '4万円', '2万円', '1万円', '無'];
+  campaign.innerHTML = '';
+  choices.forEach(choice => campaign.add(new Option(choice, choice)));
+  if (!selectDefault && choices.includes(previous)) {
+    campaign.value = previous;
+  } else {
+    campaign.value = product.value === 'NURO光（M）' ? '1万円' : '2万円';
+  }
+  toggleAntenna();
 }
-function setSupport(){$('support').value=$('benefit').value.includes('設定サポ')?'あり':'なし'}
-$('plan').addEventListener('change',setBenefits);
-$('benefit').addEventListener('change',setSupport);
-$('service').addEventListener('change',()=>{$('phoneArea').classList.toggle('hidden',$('service').value==='ネットのみ')});
-$('mailCheck').addEventListener('change',()=>{$('mail').classList.toggle('hidden',!$('mailCheck').checked)});
-$('optionCheck').addEventListener('change',()=>{$('optionCountArea').classList.toggle('hidden',!$('optionCheck').checked)});
-function generateText(){
- const phone=$('service').value==='ネットのみ'?[]:['③光電話：',$('phone').value];
- const pay=$('payment').value==='ドコモ合算'?'ドコモ合算（バックオフィスで即時実施）':`後日マイページ（${$('payment').value}）`;
- const line=$('line').value;
- const lineText=line==='その他回線'?[]:[line];
- const otherLine=$('otherLine').value.trim();
- const otherLineText=otherLine?['その他回線：',otherLine]:[];
- const special=[$('antenna').checked?'アンテナ設置あり':'',$('mailCheck').checked?`メールアドレス：${$('mail').value.trim()||'未入力'}`:'',$('video').checked?'動画後確済み':'',$('optionCheck').checked?`オプション${$('optionCount').value}点です。`:'',$('note').value.trim()].filter(Boolean);
- $('result').textContent=['NURO光One(戸建)','①プラン選択：',$('plan').value,'②獲得サービス：',$('service').value,...phone,'④特典：',$('benefit').value,'⑤無料設定サポート：',$('support').value,'⑥支払い方法：',pay,'⑦現在利用中の光サービス：',...lineText,...otherLineText,'⑧所有or賃貸：',$('house').value,'■特記事項',...(special.length?special:['なし']),'','後確お願いいたします。'].join('\n');
- if(typeof gtag==='function')gtag('event','form_generate');
- $('resultBox').style.display='block';$('resultBox').scrollIntoView({behavior:'smooth'});
+
+function hasAntennaConstruction(){
+  return antenna.value === '無' && document.getElementById('antennaConstruction').value === 'あり';
 }
-function resetForm(){document.querySelectorAll('select').forEach(s=>s.selectedIndex=0);document.querySelectorAll('input,textarea').forEach(x=>{if(x.type==='checkbox')x.checked=false;else x.value=''});$('phoneArea').classList.add('hidden');$('mail').classList.add('hidden');$('optionCountArea').classList.add('hidden');$('resultBox').style.display='none';setBenefits();$('support').value='なし'}
-async function copyText(){await navigator.clipboard.writeText($('result').textContent);if(typeof gtag==='function')gtag('event','result_copy');$('copyButton').textContent='コピーしました！';setTimeout(()=>$('copyButton').textContent='コピー',1600)}
-setBenefits();
+
+function toggleAntenna(){
+  const available = antenna.value === '無';
+  const active = hasAntennaConstruction();
+  document.getElementById('antennaConstructionArea').classList.toggle('hidden', !available);
+  document.getElementById('antennaDetailArea').classList.toggle('hidden', !active);
+  document.getElementById('constructionDateTitle').textContent = active ? 'アンテナ業者からの連絡日' : '工事日';
+  document.getElementById('internetDateArea').classList.toggle('hidden', active);
+  document.getElementById('antennaContactDateArea').classList.toggle('hidden', !active);
+}
+
+function hasTvPlan(group){
+  return Boolean(document.querySelector(`input[data-tv-group="${group}"]:checked`));
+}
+
+function syncTuner(group){
+  const tuner = document.querySelector(`input[data-required-by="${group}"]`);
+  const required = hasTvPlan(group);
+  tuner.checked = required;
+  tuner.parentElement.classList.toggle('auto-selected', required);
+}
+
+document.querySelectorAll('input[data-tv-group]').forEach(option => {
+  option.addEventListener('change', () => {
+    if (option.checked) {
+      document.querySelectorAll(`input[data-tv-group="${option.dataset.tvGroup}"]`).forEach(other => {
+        if (other !== option) other.checked = false;
+      });
+    }
+    syncTuner(option.dataset.tvGroup);
+  });
+});
+
+document.querySelectorAll('input[data-required-by]').forEach(tuner => {
+  tuner.addEventListener('change', () => {
+    if (hasTvPlan(tuner.dataset.requiredBy) && !tuner.checked) tuner.checked = true;
+  });
+});
+
+product.addEventListener('change', () => updateCampaignOptions(true));
+campaign.addEventListener('change', toggleAntenna);
+antenna.addEventListener('change', toggleAntenna);
+document.getElementById('antennaConstruction').addEventListener('change', toggleAntenna);
+updateCampaignOptions(true);
+
+function formatDate(value){
+  if (!value) return '';
+  const [year, month, day] = value.split('-');
+  return `${year}/${Number(month)}/${Number(day)}`;
+}
+
+function getCustomerName(){
+  return [document.getElementById('familyName').value.trim(), document.getElementById('givenName').value.trim()].filter(Boolean).join('　');
+}
+
+function collectFormData(){
+  const rawLine = document.getElementById('line').value;
+  let line = rawLine;
+  const otherLine = document.getElementById('otherLine').value.trim();
+  if (line === 'その他' && otherLine) line = otherLine;
+  if (rawLine === 'エアー') line = 'ソフトバンクエアー';
+  if (rawLine === '5G') line = 'ドコモ５Gルーター';
+
+  const productName = product.value;
+  const netCost = Number(product.selectedOptions[0].dataset.price);
+  const plan = document.getElementById('plan').value;
+  const phoneCost = (plan === 'ネット・新番' || plan === 'ネット・ポーター') ? 550 : 0;
+  const selectedOptions = Array.from(document.querySelectorAll('#options input[type="checkbox"]:checked'));
+  const optionTotal = selectedOptions.reduce((sum, option) => sum + Number(option.value), 0);
+  const optionNames = selectedOptions.map(option => option.dataset.optionName);
+  const otherNames = Array.from(document.querySelectorAll('input[name="otherCheck"]:checked')).map(option => option.value);
+  const total = netCost + phoneCost + optionTotal;
+
+  return { rawLine, line, productName, netCost, plan, phoneCost, selectedOptions, optionTotal, optionNames, otherNames, total };
+}
+
+function generate(){
+  const data = collectFormData();
+
+  let antennaText = '';
+  if (antenna.value === '無') {
+    antennaText = `アンテナ工事：${document.getElementById('antennaConstruction').value}\n`;
+    if (hasAntennaConstruction()) antennaText += `アンテナ詳細：${document.getElementById('antennaDetail').value}\n`;
+  }
+
+  const date1 = formatDate(document.getElementById('date1').value);
+  const date2 = formatDate(document.getElementById('date2').value);
+  const date1Text = date1 ? `${date1} ${document.getElementById('time1').value}` : '';
+  const date2Text = date2 ? `${date2} ${document.getElementById('time2').value}` : '';
+  const constructionDateText = hasAntennaConstruction()
+    ? `アンテナ業者からの連絡日：${document.getElementById('antennaDate').value}`
+    : `工事日：第一希望 ${date1Text} / 第二希望 ${date2Text}`;
+
+  const text = `担当者：${document.getElementById('staff').value}
+お名前：${getCustomerName()}様
+お電話番号：${document.getElementById('phone').value}
+メール：${document.getElementById('mail').value}
+商品名：${data.productName}
+お申込内容：${data.plan}
+現状回線：${data.line}
+家の種類：${house.value}
+アンテナの有無：${antenna.value}
+キャンペーン：${campaign.value}
+${antennaText}オプション：${data.optionNames.join('・') || '無'}
+オプション解約：${document.getElementById('cancel').value}
+お支払い方法：${document.getElementById('payment').value}
+その他：${data.otherNames.join('・') || '無'}
+${constructionDateText}
+確電希望：${document.getElementById('confirmDate').value}
+特記事項：${document.getElementById('note').value}
+合計金額：${data.total.toLocaleString('ja-JP')}円`;
+
+  document.getElementById('result').textContent = text;
+  document.getElementById('talkResult').textContent = buildTalkScript(data);
+  if (typeof gtag === 'function') gtag('event', 'form_generate');
+}
+
+function buildTalkScript(data){
+  const name = getCustomerName();
+  const familyName = document.getElementById('familyName').value.trim();
+  const staff = document.getElementById('staff').value;
+  const payment = document.getElementById('payment').value;
+  const penalty = data.productName === 'NURO光（M）' ? 2653 : 3643;
+  const detailItems = [`インターネット${data.netCost}円`];
+  if (data.phoneCost) detailItems.push('光電話550円');
+  data.selectedOptions.forEach(option => detailItems.push(`${option.dataset.optionName}${Number(option.value)}円`));
+  detailItems.push(`合計${data.total}円`);
+  detailItems.push(`違約金${penalty}円`);
+  detailItems.push(`キャンペーン：${campaignDisplay(campaign.value)}`);
+  const priceMemo = `（${detailItems.join('、')}）`;
+
+  const constructionTalk = hasAntennaConstruction()
+    ? `アンテナ工事につきましては、設置業者からのご連絡を${document.getElementById('antennaDate').value}で承っております。
+アンテナ工事完了後に、弊社からの連絡やNURO開通窓口よりショートメッセージを送付させていただきますので、インターネット工事につきましてはその際にお日にちを調整いただきますようお願いいたします。`
+    : '工事につきましては、ご希望日時で予約ができなかった場合、弊社からの連絡やNURO開通窓口よりショートメッセージを送付させていただきますので、改めて調整いただきますようお願いいたします。';
+  const optionCancelTalk = document.getElementById('cancel').value === '有'
+    ? 'オプションに関しましては二か月でご解約のお試しで承っておりますが、ご本人様でないとご解約ができないため、開通月を一か月目といたしまして、二か月目の初旬に弊社よりEメール、またはショートメッセージにてご解約のタイミングをご案内させていただきますので、ご確認の程お願いいたします。'
+    : '';
+  const handoutTalk = staff === '竹井' ? '竹井よりお渡しさせていただきます' : `${staff}よりお渡しさせていただいております`;
+
+  const ageTalk = data.otherNames.includes('70歳以上')
+    ? `また、こちらの確認のお電話はご家族様へのご連絡は必要でしょうか。
+（はい→ご家族様のお名前、お電話番号、関係性、いつ架電して良いかご都合を伺う。）`
+    : '';
+
+  return `お忙しいところ失礼いたします。
+私、NURO光正規販売代理店、株式会社インテックの浮貝と申します。
+
+お電話口は、ご契約者様ご本人様の${name}様でよろしいでしょうか。
+
+今回お預かりいたしますNURO光のお申し込みにつきまして、担当の${staff}からご案内させていただきました内容に相違がないか確認のお電話となりますが、お時間３～４分ほどよろしいでしょうか。
+
+まず${staff}がお伺いした際にサービスのご案内が目的であることの説明、ソニーやインテックの社名、${staff}という自己紹介はございましたでしょうか。
+
+${constructionTalk}
+
+${staff}より月額料金や解約時の費用、キャッシュバックについて説明はございましたでしょうか。
+${priceMemo}
+
+${optionCancelTalk ? `${optionCancelTalk}\n\n` : ''}${getPaymentTalk(payment)}
+
+続きまして、サービス全般に関しての注意事項となります。
+
+今回は強制的なお申込みではなく、地域全体でのインターネットを変更するといった内容でもございません。
+
+${data.rawLine === 'その他' && /nuro|ニューロ|ヌーロ/i.test(data.line.normalize('NFKC').replace(/\s+/g, ''))
+  ? `現在ご利用中のインターネットサービスは提供会社がソニーネットワークコミュニケーションズへ切り替わりますので、インターネットサービス${data.phoneCost ? 'やNURO光でんわ' : ''}の開通が完了後に、お客様ご自身で現在ご利用中のサービスをご解約していただく必要がございます。
+
+このお手続きを忘れてしまいますと、現在ご利用中のサービスと月額料金と重複してしまいますのでご注意をお願いいたします。`
+  : `現在ご利用中の${data.line}は提供会社がソニーネットワークコミュニケーションズへ切り替わりますので
+インターネットサービス${data.phoneCost ? 'やNURO光でんわ' : ''}の開通が完了後に、お客様ご自身で${data.line}をご解約していただく必要がございます。
+
+このお手続きを忘れてしまいますと、${data.line}の月額料金と重複してしまいますのでご注意お願いします。`}
+
+またNURO光は最大実測値2500メガのベストエフォート型サービスとなりますので、予めご承知のほどお願いいたします。
+
+また、このサービスは初期契約解除制度の対象となるため、ソニーネットワークコミュニケーションズから郵送で契約内容通知書面が本日より約１～２週間ほどで到着いたしますので、到着した日を１日目として８日以内であれば契約を解除することが可能となっております。
+
+本サービスの契約条件はNURO光ホームページにも掲載しております。
+
+今後ご不明な点などございましたら、${handoutTalk}「お問い合わせ先一覧」より弊社へご連絡くださいませ。
+
+また、開通後のお問い合わせやご解約などの連絡先はNUROサポートデスクとなっておりますので、ご確認の程お願いいたします。
+
+${ageTalk ? `${ageTalk}\n\n` : ''}それでは${familyName}様、確認事項は以上となりまして、このお電話にてお申し込み完了となりますが、よろしいでしょうか。
+
+お申し込み完了後、ソニーネットワークコミュニケーションズより、一週間前後でお申込内容の最終確認のお電話が入りますので、大変お手数おかけいたしますがご対応の程お願いいたします。
+
+本日はお忙しい中、貴重なお時間をいただき、誠にありがとうございました。
+それでは失礼いたします。`;
+}
+
+function campaignDisplay(value){
+  const labels = {
+    '違約金（最大７万）': '違約金（最大７万）',
+    '6万円': '6万CB',
+    '4万円': '4万CB',
+    '2万円': '2万CB',
+    '1万円': '1万CB',
+    '無': '初月無料のみ'
+  };
+  return labels[value] || value;
+}
+
+function getPaymentTalk(value){
+  const commonEnd = 'お支払い方法のご登録が完了しないと特典が対象外となる可能性がございますのでご注意くださいませ。';
+  if (value === 'クレジットカード') return `お支払方法についてクレジットカードをご希望いただいておりますので、このお電話の後、03から始まるお電話番号よりクレジットカード支払い設定用の自動音声通話がかかってきます。
+音声アナウンスに従ってお手持ちの携帯電話より番号の入力をお願いいたします。
+音声が流れている間にボタンを押すと確認完了となりません。
+音声が流れ終わった後にボタンをおしていただきますようお願いいたします。
+入力を誤ってしまった場合、やり直しとなりますので弊社までお電話をお願いいたします。
+${commonEnd}`;
+  if (value === 'NTT合算') return `お支払方法につきましてはドコモ合算払いをご希望いただいておりますので、このお電話終了後に弊社にてご登録させていただきます。
+お電話番号とご契約者様のお名前が合致していない等のエラーが出る可能性もございますので、念のためNUROマイページにアクセス可能になった際にお支払方法のご確認をお願いいたします。
+${commonEnd}`;
+  if (value === 'ソフトバンク') return `お支払方法についてソフトバンクキャリア決済をご希望いただいておりますので、このお電話終了後、ケータイ電話宛にショートメッセージが届きます。
+そちらのURLよりご登録いただきますようお願いいたします。
+${commonEnd}`;
+  const registrationEnd = 'こちらのお支払方法のご登録が完了しないと特典が対象外となる可能性がございますので、ご注意くださいませ。';
+  if (value === 'auかんたん決済' || value === '口座引き落とし') {
+    const method = value === 'auかんたん決済' ? 'au決済' : '口座振替';
+    return `お支払方法につきましては、${method}をご希望いただいておりますので、本日から一週間前後でNURO光マイページ用のログインIDとPWが記載された封書が届きましたら、マイページにログインいただき、お支払方法をご登録いただきますようお願いいたします。
+${registrationEnd}`;
+  }
+  return `お支払方法につきましては、後日ご登録をご希望いただいておりますので、本日から一週間前後でNURO光マイページ用のログインIDとPWが記載された封書が届きましたら、マイページにログインいただきお支払方法をご登録いただきますようお願いいたします。
+${registrationEnd}`;
+}
+
+async function copyText(){
+  const text = document.getElementById('result').textContent;
+  if (!text) { alert('先に「生成」を押してください'); return; }
+  try {
+    await navigator.clipboard.writeText(text);
+    alert('コピーしました');
+    if (typeof gtag === 'function') gtag('event', 'result_copy');
+  } catch (error) {
+    alert('コピーできませんでした。生成結果を選択してコピーしてください。');
+  }
+}
+
+document.getElementById('generateButton').addEventListener('click', generate);
+document.getElementById('copyButton').addEventListener('click', copyText);
 </script>
 </body>
 </html>
